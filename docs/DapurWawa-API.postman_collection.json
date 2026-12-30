@@ -1,0 +1,922 @@
+{
+  "info": {
+    "name": "DapurWawa API",
+    "description": "API perkiraan harga resep untuk halaman Discover DapurWawa.\n\nResep diambil dari TheMealDB. API ini hanya menyimpan harganya di PostgreSQL.\n\n**Sebelum mencoba:** nyalakan server dengan `pnpm dev` di folder `backend`.\n\n**Format error:** `{ \"error\": \"pesan\" }`\n\nRequest disusun berurutan, jadi bisa dijalankan sekaligus dengan **Run collection**. Data contoh (Burek) dihapus lagi di akhir.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Cek server",
+      "item": [
+        {
+          "name": "Cek server menyala",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": []
+            },
+            "description": "Memastikan API sudah menyala. Jalankan ini dulu kalau request lain gagal."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": []
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"DapurWawa API is running\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lihat harga",
+      "item": [
+        {
+          "name": "Ambil semua harga",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/prices",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "prices"
+              ]
+            },
+            "description": "Mengambil semua perkiraan harga, urut berdasarkan nama resep. Dipakai oleh halaman Discover."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/prices",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "prices"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": 11,\n    \"mealId\": \"53439\",\n    \"mealName\": \"Arepa\",\n    \"price\": 22000,\n    \"createdAt\": \"2026-12-28T10:42:58.194Z\",\n    \"updatedAt\": \"2026-12-28T10:42:58.194Z\"\n  },\n  {\n    \"id\": 6,\n    \"mealId\": \"53133\",\n    \"mealName\": \"Asado\",\n    \"price\": 90000,\n    \"createdAt\": \"2026-12-28T10:42:58.189Z\",\n    \"updatedAt\": \"2026-12-28T10:42:58.189Z\"\n  },\n  {\n    \"id\": 9,\n    \"mealId\": \"53256\",\n    \"mealName\": \"Cacik\",\n    \"price\": 15000,\n    \"createdAt\": \"2026-12-28T10:42:58.192Z\",\n    \"updatedAt\": \"2026-12-28T10:42:58.192Z\"\n  },\n  {\n    \"id\": 12,\n    \"mealId\": \"52977\",\n    \"mealName\": \"Corba\",\n    \"price\": 25000,\n    \"createdAt\": \"2026-12-28T10:42:58.195Z\",\n    \"updatedAt\": \"2026-12-28T10:42:58.195Z\"\n  },\n  {\n    \"id\": 2,\n    \"mealId\": \"53254\",\n    \"mealName\": \"Ezme\",\n    \"price\": 20000,\n    \"createdAt\": \"2026-12-28T10:42:58.184Z\",\n    \"updatedAt\": \"2026-12-28T10:42:58.184Z\"\n  },\n  {\n    \"id\": 15,\n    \"mealId\": \"53266\",\n    \"mealName\": \"Falafel\",\n    \"price\": 28000,\n    \"createdAt\": \"2026-12-28T10:42:58.198Z\",\n    \"updatedAt\": \"2026-12-28T10:42:58.198Z\"\n  },\n  {\n    \"id\": 1,\n    \"mealId\": \"53322\",\n    \"mealName\": \"Flan\",\n    \"price\": 25000,\n    \"createdAt\": \"2026-12-28T10:42:58.169Z\",\n    \"updatedAt\": \"2026-12-28T10:42:58.169Z\"\n  },\n  {\n    \"id\": 10,\n    \"mealId\": \"53450\",\n    \"mealName\": \"Grits\",\n    \"price\": 18000,\n    \"createdAt\": \"2026-12-28T10:42:58.193Z\",\n    \"updatedAt\": \"2026-12-28T10:42:58.193Z\"\n  },\n  {\n    \"id\": 13,\n    \"mealId\": \"53269\",\n    \"mealName\": \"Hummus\",\n    \"price\": 30000,\n    \"createdAt\": \"2026-12-28T10:42:58.196Z\",\n    \"updatedAt\": \"2026-12-28T10:42:58.196Z\"\n  },\n  {\n    \"id\": 5,\n    \"mealId\": \"53436\",\n    \"mealName\": \"Jajek\",\n    \"price\": 15000,\n    \"createdAt\": \"2026-12-28T10:42:58.188Z\",\n    \"updatedAt\": \"2026-12-28T10:42:58.188Z\"\n  },\n  {\n    \"id\": 3,\n    \"mealId\": \"53220\",\n    \"mealName\": \"kabse\",\n    \"price\": 55000,\n    \"createdAt\": \"2026-12-28T10:42:58.185Z\",\n    \"updatedAt\": \"2026-12-28T10:42:58.185Z\"\n  },\n  {\n    \"id\": 7,\n    \"mealId\": \"53086\",\n    \"mealName\": \"Migas\",\n    \"price\": 20000,\n    \"createdAt\": \"2026-12-28T10:42:58.190Z\",\n    \"updatedAt\": \"2026-12-28T10:42:58.190Z\"\n  },\n  {\n    \"id\": 14,\n    \"mealId\": \"53151\",\n    \"mealName\": \"Paella\",\n    \"price\": 85000,\n    \"createdAt\": \"2026-12-28T10:42:58.197Z\",\n    \"updatedAt\": \"2026-12-28T10:42:58.197Z\"\n  },\n  {\n    \"id\": 4,\n    \"mealId\": \"53443\",\n    \"mealName\": \"Satee\",\n    \"price\": 45000,\n    \"createdAt\": \"2026-12-28T10:42:58.187Z\",\n    \"updatedAt\": \"2026-12-28T10:42:58.187Z\"\n  },\n  {\n    \"id\": 8,\n    \"mealId\": \"53065\",\n    \"mealName\": \"Sushi\",\n    \"price\": 60000,\n    \"createdAt\": \"2026-12-28T10:42:58.191Z\",\n    \"updatedAt\": \"2026-12-28T10:42:58.191Z\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Ambil satu harga",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/prices/53322",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "prices",
+                "53322"
+              ]
+            },
+            "description": "Mengambil harga satu resep berdasarkan `mealId` (idMeal dari TheMealDB). Dipakai oleh halaman Detail.\n\nContoh: `53322` = Flan."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/prices/53322",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "prices",
+                    "53322"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 1,\n  \"mealId\": \"53322\",\n  \"mealName\": \"Flan\",\n  \"price\": 25000,\n  \"createdAt\": \"2026-12-28T10:42:58.169Z\",\n  \"updatedAt\": \"2026-12-28T10:42:58.169Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Gagal: harga belum ada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code 404\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/prices/99999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "prices",
+                "99999"
+              ]
+            },
+            "description": "Resep belum punya harga. Di aplikasi Android ditampilkan sebagai `-`."
+          },
+          "response": [
+            {
+              "name": "404 Not Found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/prices/99999",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "prices",
+                    "99999"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Price not found\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tambah harga",
+      "item": [
+        {
+          "name": "Tambah harga baru",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code 201\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mealId\": \"53060\",\n  \"mealName\": \"Burek\",\n  \"price\": 30000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/prices",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "prices"
+              ]
+            },
+            "description": "Menambah harga untuk resep yang belum punya harga.\n\n| Field | Tipe | Aturan |\n|---|---|---|\n| mealId | string | wajib, belum pernah dipakai |\n| mealName | string | wajib |\n| price | number | wajib, bilangan bulat lebih dari 0 (Rupiah) |"
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"mealId\": \"53060\",\n  \"mealName\": \"Burek\",\n  \"price\": 30000\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/prices",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "prices"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 17,\n  \"mealId\": \"53060\",\n  \"mealName\": \"Burek\",\n  \"price\": 30000,\n  \"createdAt\": \"2026-12-28T10:46:40.536Z\",\n  \"updatedAt\": \"2026-12-28T10:46:40.536Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Gagal: harga sudah ada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code 409\", function () {",
+                  "    pm.response.to.have.status(409);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mealId\": \"53060\",\n  \"mealName\": \"Burek\",\n  \"price\": 30000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/prices",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "prices"
+              ]
+            },
+            "description": "`mealId` sudah punya harga. Pakai PATCH untuk mengubahnya."
+          },
+          "response": [
+            {
+              "name": "409 Conflict",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"mealId\": \"53060\",\n  \"mealName\": \"Burek\",\n  \"price\": 30000\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/prices",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "prices"
+                  ]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"This recipe already has a price. Use PATCH to change it.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Gagal: harga tidak valid",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mealId\": \"53060\",\n  \"mealName\": \"Burek\",\n  \"price\": -5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/prices",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "prices"
+              ]
+            },
+            "description": "`price` harus bilangan bulat lebih dari 0."
+          },
+          "response": [
+            {
+              "name": "400 Bad Request",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"mealId\": \"53060\",\n  \"mealName\": \"Burek\",\n  \"price\": -5\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/prices",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "prices"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"price must be a whole number greater than 0\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ubah harga",
+      "item": [
+        {
+          "name": "Ubah harga",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 32000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/prices/53060",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "prices",
+                "53060"
+              ]
+            },
+            "description": "Mengubah sebagian data. Boleh kirim `price`, `mealName`, atau keduanya."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"price\": 32000\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/prices/53060",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "prices",
+                    "53060"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 17,\n  \"mealId\": \"53060\",\n  \"mealName\": \"Burek\",\n  \"price\": 32000,\n  \"createdAt\": \"2026-12-28T10:46:40.536Z\",\n  \"updatedAt\": \"2026-12-28T10:46:40.558Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Gagal: body kosong",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/prices/53060",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "prices",
+                "53060"
+              ]
+            },
+            "description": "Minimal kirim `price` atau `mealName`."
+          },
+          "response": [
+            {
+              "name": "400 Bad Request",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/prices/53060",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "prices",
+                    "53060"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Send mealName and/or price to update\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Gagal: harga belum ada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code 404\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 32000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/prices/99999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "prices",
+                "99999"
+              ]
+            },
+            "description": "Tidak ada harga dengan `mealId` itu."
+          },
+          "response": [
+            {
+              "name": "404 Not Found",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"price\": 32000\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/prices/99999",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "prices",
+                    "99999"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Price not found\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hapus harga",
+      "item": [
+        {
+          "name": "Hapus harga",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code 204\", function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/prices/53060",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "prices",
+                "53060"
+              ]
+            },
+            "description": "Menghapus harga. Kalau berhasil, response tidak punya body."
+          },
+          "response": [
+            {
+              "name": "204 No Content",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/prices/53060",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "prices",
+                    "53060"
+                  ]
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "text",
+              "header": [],
+              "cookie": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "Gagal: sudah dihapus",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code 404\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/prices/53060",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "prices",
+                "53060"
+              ]
+            },
+            "description": "Tidak ada harga dengan `mealId` itu."
+          },
+          "response": [
+            {
+              "name": "404 Not Found",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/prices/53060",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "prices",
+                    "53060"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Price not found\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+// Skema database DapurWawa API.
+// Pakai PostgreSQL. Alamat database-nya ada di DATABASE_URL (file .env).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Perkiraan harga satu resep TheMealDB.
+// Resepnya sendiri tetap diambil dari TheMealDB; di sini hanya disimpan harganya.
+model RecipePrice {
+  id        Int      @id @default(autoincrement())
+  mealId    String   @unique // idMeal dari TheMealDB, contoh "53322"
+  mealName  String // nama resep, supaya gampang dibaca di Postman
+  price     Int // perkiraan harga dalam Rupiah, contoh 25000
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
