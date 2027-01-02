@@ -1,4 +1,3 @@
-// Service: satu-satunya tempat yang berbicara dengan database (lewat Prisma).
 import { prisma } from "../prisma";
 
 export interface CreatePriceInput {
@@ -16,7 +15,6 @@ export async function getAllPrices() {
   return prisma.recipePrice.findMany({ orderBy: { mealName: "asc" } });
 }
 
-// Mengembalikan null kalau resep belum punya harga
 export async function getPriceByMealId(mealId: string) {
   return prisma.recipePrice.findUnique({ where: { mealId } });
 }

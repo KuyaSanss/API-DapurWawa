@@ -1,6 +1,3 @@
-// Data awal: perkiraan harga beberapa resep TheMealDB (dalam Rupiah).
-// Resep yang tidak ada di sini akan tampil "-" di aplikasi.
-// Jalankan dengan: pnpm seed
 import { PrismaClient } from "@prisma/client";
 
 const prisma = new PrismaClient();
@@ -25,8 +22,6 @@ const prices = [
 
 async function main() {
   for (const item of prices) {
-    // upsert: kalau sudah ada diperbarui, kalau belum ada dibuat.
-    // Jadi seed aman dijalankan berkali-kali.
     await prisma.recipePrice.upsert({
       where: { mealId: item.mealId },
       update: { mealName: item.mealName, price: item.price },

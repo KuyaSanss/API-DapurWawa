@@ -1,4 +1,3 @@
-// Route: menghubungkan method + URL ke fungsi controller.
 import { Router } from "express";
 import * as priceController from "../controllers/price.controller";
 
